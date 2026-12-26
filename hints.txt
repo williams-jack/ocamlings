@@ -1,0 +1,855 @@
+[let_bindings]
+Every top-level definition starts with the same keyword. Look at how [height]
+is defined. For [Depth], check the rule about the first letter of a name.
+
+The front has two sides of length [width] and two of length [height]. As in
+maths, * is calculated before +, so you may need parentheses.
+
+[local_definitions]
+A local definition has the form: let name = value in expression. A missing "in"
+is often reported further down, at the next "let".
+
+For [expected_x] and [expected_result], the inner [x] is a new value that hides
+the outer one, but only inside the expression after its own "in".
+
+For [minutes_left], start with: let seconds = max 0 (...) in
+
+[numbers]
+In [total], both sides of *. must be floats, so convert [quantity]. int_of_float
+drops everything after the decimal point.
+
+[average]: a function call needs parentheses around a calculation, as in
+float_of_int (a + b). Write 3. for the float three.
+
+[boxes_needed]: how much would you have to add to 16, 17, 18, 19 or 20 so that
+dividing by 5 gives 4 each time, while 15 still gives 3?
+
+[strings]
+Use ^ to join strings, string_of_int for the age, and s.[i] with square brackets
+to read a character.
+
+[last_char]: positions start at 0, so the last one is one less than the length.
+
+[initials]: ^ can't join a char to a string. String.make 1 'A' turns a char into
+a string of length one.
+
+[capitalize]: split the text in two with String.sub, change each part, and join
+them again. How long is the second part?
+
+[conditionals]
+An if without an else has type unit, so it can't produce a string. Chain the
+cases with else if.
+
+[same_word]: == asks whether two values are the very same object in memory, and
+= asks whether their contents are equal.
+
+[is_leap_year]: "year mod 4 = 0" asks whether a year is divisible by 4. The rule
+has the shape: A && (B || C). && is worked out before ||, so keep the
+parentheses.
+
+[formatting]
+%s stands for a string. A number after a dot sets how many decimals to print, so
+%.1f prints one.
+
+[price_label]: / 100 gives the dollars and mod 100 gives the cents. The cents
+always need two digits.
+
+[clock]: an hour is 3600 seconds. For the minutes, first find all the minutes
+there are, then take away the whole hours with mod 60.
+
+[row]: %5s puts a string on the right of 5 characters, and %-5s puts it on the
+left. All the placeholders are described at
+https://ocaml.org/manual/api/Printf.html
+
+[printing]
+print_endline takes exactly one string. Printf.printf takes a format, such as
+"%d apples\n", and then the values.
+
+[check_size]: write if n > 100 then ( ... ); and put both actions between the
+parentheses, with a ; between them.
+
+[announce]: print first, then write a ; and after it the value to return.
+
+[functions]
+Parameters are separated by spaces, both in a definition and in a call. In
+"double add x y", double receives three arguments. Parentheses turn a call into
+a single argument.
+
+[is_between]: min low high is the lower limit, whichever way round they came.
+You need two comparisons joined with &&, because low <= n <= high doesn't work.
+
+[pipelines]
+A pipeline runs from top to bottom. In [shout], the mark has to go on after the
+spaces are gone.
+
+[trimmed_length]: f @@ g x means f (g x).
+
+[slug]: the steps are trimming, making lowercase and replacing. As a step in a
+pipeline, write String.map with only its first argument. Does the order matter?
+
+[closures]
+fun x -> ... creates a function without naming it. That function can still use
+[n] after [make_adder] has returned.
+
+[make_tagger]: define [opening] and [closing] with let ... in, then end with
+fun text -> ...
+
+[twice]: the result of f x becomes the argument of the second call. Mind the
+parentheses.
+
+[partial_application]
+Giving a function fewer arguments than it takes returns a function that waits
+for the rest.
+
+[decrement]: ( - ) 1 5 is 1 - 5, so ( - ) 1 waits for the number to take away
+from 1. Which operator doesn't care about the order? Negative numbers need
+parentheses: (-3).
+
+[question]: nothing goes in front of the text, which is the string "".
+
+[half]: ( / ) 2 10 is 2 / 10. fun n -> ... lets you put the 2 where you want it.
+
+[function_types]
+The annotation after the parameters is the type of the result. In int -> char
+-> string, the types before the last arrow are the parameters, in order.
+
+[first]: the result has type 'a. Which argument has that type? Write
+fun a b -> ... or use _ for an argument that you don't need.
+
+[apply]: the first argument is itself a function, from 'a to 'b. You have an 'a
+and need a 'b.
+
+[flip]: the three arguments arrive as f, b and a. In which order does f want
+them?
+
+[labelled_arguments]
+A labelled argument is written ~name:value in a call, and can then appear in
+any order. In a definition, ~name declares a labelled parameter.
+
+[replace_char]: String.map takes a function from char to char. That function can
+use [from] and [into], because it is written inside [replace_char].
+
+[spaces_to_dots]: leave the text out of both the definition and the call.
+
+[optional_arguments]
+A parameter with a default value is written ?(name = value).
+
+[pad]: work out how many characters are missing, which must not be negative.
+String.make count character builds the part that goes in front.
+
+[mask]: String.sub text start length cuts out the last 4 digits. Then pad them
+back to the original length, with ~fill set to the hidden character.
+
+[pattern_matching]
+Cases are tried from top to bottom, and _ matches everything. The compiler
+warning shows a case that can never be reached. Two patterns can share a result:
+| 1 | 2 -> ...
+
+[days_in_month]: group the months by their number of days. The result of a case
+can be any expression, including an if. Months 4, 6, 9 and 11 have 30 days.
+
+[guards]
+A guard adds a condition to a pattern: | n when n > 10 -> ...
+
+[grade]: deal with the invalid scores first. After that, go from the highest
+grade to the lowest, so that each case only needs one comparison.
+
+[check_guess]: the compiler warns that the other cases are unused, because the
+name secret fits every guess. Use a new name and a guard.
+
+[matching_pairs]
+Both halves of the pair are 0 when n can be divided by 3 and by 5. Remember that
+the first matching case wins.
+
+[is_move]: strings can be patterns too, and | joins several of them.
+
+[play]: a guard works with _ as well: | _ when a = b -> ... Which check has to
+come first, so that "lizard" against "lizard" isn't a draw? Several pairs can
+share a case: | "a", "b" | "c", "d" -> ...
+
+[function_keyword]
+The keyword fun accepts a single case. The keyword function is short for
+"fun x -> match x with" and accepts many. A range of characters is written
+'a' .. 'f'.
+
+[classify]: match the vowels first. Then a range can stand for all the letters
+that are left.
+
+[shift]: do lowercase first. Turn the letter into a number from 0 to 25, add
+[by], use mod 26 to go back to the start, add Char.code 'a' again, and turn it
+into a character. Uppercase does the same with 'A', so a local function helps.
+
+[encrypt]: shift by is already the function that String.map wants.
+
+[recursion]
+A function can only call itself if it is defined with let rec.
+
+[digits]: a number below 10 has one digit, and n / 10 removes the last digit of
+any other number.
+
+[power]: anything to the power 0 is 1. Otherwise, how do you get from
+power base (exponent - 1) to power base exponent?
+
+[gcd]: the description translates almost word for word into an if with a
+recursive call. The remainder is a mod b.
+
+[binary]: the base cases are 0 and 1, which are their own binary digits. Join
+the two parts with ^.
+
+[tail_recursion]
+In [sum_to], [total] holds the sum so far. Each step should call [loop] with a
+larger total and a smaller n, and do nothing after that call returns.
+
+[factorial]: this has the same shape as [sum_to], but what should the product
+start at?
+
+[collatz_steps]: the two values that change are the number of steps and n, so
+those are the parameters of the loop. n mod 2 = 0 asks whether n is even.
+
+[smallest_divisor]: the loop only needs one parameter, the number to try next.
+n itself always divides n, so the loop is sure to end.
+
+[mutual_recursion]
+In the first part, [is_even] can't see [is_odd], because it is defined later.
+Definitions joined with [and] can all see each other.
+
+[female] and [male]: write each line of the definition as an if. They need
+let rec ... and ..., too.
+
+[letter_at]: if i is the length of the text, there is nothing left to check. Is
+that all right when a letter should come next? And when a digit should?
+Otherwise look at text.[i]. If it fits, the other function checks from i + 1.
+
+[list_basics]
+Elements are separated by semicolons. A comma makes a tuple, so [ 1, 2 ] is a
+list holding one pair. x :: list adds one element to the front, and a @ b joins
+two lists.
+
+[numbers_again]: every list ends in the empty list. Start with 1 :: ...
+
+[wrap]: @ needs a list on both sides. How do you write a list that holds only
+x?
+
+[list_sum]
+What is the sum of a list with nothing in it? For any other list, it is the
+first element plus the sum of the rest.
+
+[length]: the same shape, but the value of the first element doesn't matter.
+
+[contains]: nothing is in an empty list. Otherwise x is either the first element
+or somewhere in the rest.
+
+[largest]: max a b gives the larger of two values. If you pass on the same
+default all the way, 0 beats every negative number. Which value could you use as
+the default for the rest of the list instead?
+
+[list_build]
+[increment_all] drops every element it sees. What should go in front of the
+result of the recursive call?
+
+[range]: this one goes through numbers and not through a list. The list is empty
+when low > high. Otherwise low comes first, and what follows is another range.
+
+[without]: both branches of an if go on with the rest, but only one of them
+keeps the first element.
+
+[interleave]: three cases are enough: the first list is empty, the second list
+is empty, or both have a first element.
+
+[list_patterns]
+A pattern can look further than the first element: a :: b :: rest matches any
+list of two or more. For [is_sorted], the first pair being in order says nothing
+about the others: check the list again, starting from b.
+
+[last]: a list with exactly one element is easy. What is the last element of a
+longer list, if you remove the first element?
+
+[squeeze]: compare the first two elements. If they are equal, drop one of them.
+Either way, the second one stays in the list for the next comparison.
+
+[differences]: the same pattern as [squeeze], with a simpler result.
+
+[list_reverse]
+Imagine moving cards one at a time from one pile to another: the new pile ends
+up reversed. [reversed] is the new pile.
+
+[one_to]: :: adds to the front, so which number should go in first?
+
+[take]: the loop needs the elements taken so far, how many are still to come,
+and the rest of the list. A guard such as | first :: rest when n > 0 -> ...
+keeps the number of cases down. The elements you took are in reverse at the end.
+
+[is_palindrome]: = compares whole lists.
+
+[words]
+[words]: split the text at the spaces. A constant such as "" can be used inside
+a list pattern: | "" :: rest -> ...
+
+[acronym]: String.sub word 0 1 is the first letter as a string. It is safe,
+because [words] never returns an empty string.
+
+[longest_word]: a tail call that passes on the best word so far. Should you use
+> or >= to keep the first of two equally long words?
+
+[wrap]: take the next word and work out what the line would be with that word on
+it. If that fits, go on with the longer line. If it doesn't, the current line is
+finished: put it in front of the recursive call and start again with an empty
+line. Which line do you return when there are no words left?
+
+[quiz_basics]
+Do the TODOs in order, and use the first failing test to see where you are. For
+the first functions, look back at [list_sum] and [formatting].
+
+[discount]: 5 / 3 is 1, so dividing gives the number of free coffees.
+
+[summarize]: write a local recursive function that also takes the number of
+times the first item has been seen so far. If the first two items are the same,
+drop one and count one more. If not, the line for the first item is finished.
+The pattern a :: b :: rest from [list_patterns] helps.
+
+[receipt]: build a list of lines and join it with String.concat "\n". A line
+that is only sometimes there can be a list that is sometimes empty, joined with
+@. An optional parameter with a default is written ?(name = value).
+
+[tuples]
+(a, b) is a pattern on the left of = and a value on the right. In [min_max],
+check what each branch returns.
+
+[bounds]: write a local loop that takes the pair of bounds so far. At the start,
+the first number is both the smallest and the largest.
+
+[unzip]: what is the result for an empty list? It has to be a pair. For any
+other list, take the result for the rest apart with let xs, ys = ... in and put
+one value in front of each.
+
+[variants]
+The code already uses a light that the type doesn't list. Cases are separated by
+| and start with a capital letter.
+
+After you add [Flashing], look for "this pattern-matching is not exhaustive".
+The warning names the case that is missing.
+
+[after]: this is ordinary recursion on n, as in topic 04.
+
+[until_red]: a green light takes its own seconds, plus the time from the next
+light on. Which light would make that go on forever?
+
+[variant_data]
+A case that carries two values is declared as | Name of float * float, and
+matched with | Name (a, b) -> ... The numbers are floats, so use *. and +.
+
+[scale]: each case builds a new shape with the same constructor.
+
+[frame]: how wide is a circle, compared with its radius?
+
+[total_area]: the sum of an empty list is 0., with a dot.
+
+[recursive_variants]
+The compiler warning names the cases that are missing. Look at how Add evaluates
+both of its sides. -x makes an int negative.
+
+[show]: Printf.sprintf with two %s placeholders, or ^, joins the parts.
+
+[count_numbers]: this has the same shape as [eval]. Add and Multiply can share a
+case, because they carry the same data.
+
+[simplify]: in the case for Add (a, b), match on the pair (simplify a, simplify
+b). If one half is Number 0, the other half is the answer. Put parentheses
+around a match inside a match, or the outer cases that follow will belong to the
+inner one.
+
+[type_parameters]
+A type parameter goes before the name, as in 'a list. Every mention of the type
+needs it, including those inside its own definition. The value in a node has the
+type 'a.
+
+All four functions have the same two cases as [to_list], with a recursive call
+for the left side and one for the right side.
+
+[depth]: max a b picks the deeper side. Don't forget the node itself.
+
+[mirror]: mirror both sides, and also let them change places.
+
+[records]
+A record needs a value for every field. In a pattern, { x; y } gives you the
+fields as values called x and y.
+
+[steps_between]: with two points, a.x and b.x are easier to read than patterns.
+abs removes a minus sign.
+
+[area]: the width is the difference between two x values. Read them with
+rectangle.corner.x and rectangle.opposite.x.
+
+[contains]: x has to be between the two x values, and y between the two y
+values. You wrote [is_between] in the functions exercise, and a local function
+like that saves you from writing the condition twice.
+
+[record_updates]
+{ record with field = value } makes a copy in which only that field differs.
+Separate several fields with semicolons.
+
+[level_up]: if the score is below 100, nothing happens. Otherwise make a copy
+with two changed fields, and see whether that copy can go up again.
+
+[award]: a recursive function that builds a list, as in topic 05. For the player
+with the right name, use the two functions you already have.
+
+[search_tree]
+[mem] and [insert] both compare x with the value in the node: it is equal,
+smaller or larger. Only the last two need a recursive call, and only on one
+side.
+
+[insert]: a Leaf is an empty place, so that is where a new value goes. In the
+other cases, build a new Node with one side replaced and the rest kept.
+
+[of_list]: a tail call that passes on the tree so far.
+
+[to_list]: you have seen this function in the type_parameters exercise.
+
+[between]: if the value in the node is not larger than low, then everything on
+the left is too small.
+
+[exceptions]
+raise (Name value) raises an exception. try ... with | Name -> ... handles one.
+List.assoc raises Not_found when the key is missing.
+
+[parse_or]: Failure carries a message, so the pattern is Failure _ if you don't
+need it.
+
+[checked_sum]: OCaml doesn't promise to work out the left side of + first. Check
+the first number in a let ... in, before the recursive call.
+
+[report]: the third test shows a match with an exception case. You can have
+several of those, next to the ordinary cases.
+
+[options]
+An option is either None or Some value, and both branches of an if must have the
+same type. Getting the value back out means handling both cases.
+
+[last] and [nth]: use the same cases as for any recursive list function. An
+empty list has no last element, and nothing at any position.
+
+[largest]: the recursive call returns an option as well, so match on it. If
+there is no largest element in the rest, the first one wins.
+
+[add]: match on the pair (a, b).
+
+[option_module]
+Option.value option ~default:x gives x in place of None. Option.map f option
+applies f to the value inside, if there is one.
+
+[manager_age]: there are two lookups, and both can fail. The first one gives you
+an option, and [find_age] is a function that returns an option. Which of the
+three functions fits?
+
+[describe_manager]: first turn the number into a text while it is still inside
+the option, then replace None. Printf.sprintf "%d apples" is a function that
+waits for the number, and Option.value ~default:"x" waits for the option.
+
+[results]
+A result is either Ok value or Error reason. A guard (when) can tell the ages
+apart: | Some age when age < 0 -> ...
+
+[describe]: match on the error. The compiler warns you if you forget one.
+
+[parse_ages]: match on the first age. If it is fine, match on the result for the
+rest. Both can be an Error, and then that error is the result. Which one do you
+have to look at first?
+
+[binding_operators]
+let* x = result in ... goes on with the value inside an Ok, and stops at the
+first Error. A plain let leaves you holding the whole result.
+
+[parse_date]: String.split_on_char '-' gives you a list, and [ a; b; c ] is a
+pattern for exactly three elements. In that case, write one let* for each
+number, then one let* () = check ... for each rule, and end with Ok and the
+record.
+
+[parse_dates]: take the first date and the dates of the rest out of their
+results with let*, and put them together in an Ok.
+
+[composition]
+In [compose f g] x, the result of g x becomes the argument of f. A function
+composed with itself runs twice.
+
+The function that changes nothing is fun x -> x.
+
+[repeat]: applying f five times is the same as applying it once, and then four
+more times.
+
+[pipeline]: match on the list. The function for the rest of the list runs after
+the first function.
+
+[map_filter]
+List.map changes every element. List.filter keeps the elements for which the
+function returns true.
+
+[squares_of_evens]: you already have a function for each of the two steps.
+
+[adult_names]: filter while you still have the whole record. After you have
+taken out the names, the ages are gone.
+
+[numbered]: List.mapi counts from 0. Printf.sprintf can put a number and a text
+together.
+
+[map_from_scratch]
+Both follow the same shape as the recursive list functions you wrote before. The
+only new part is that you call a function you were given.
+
+[filter_map]: match on f first. A Some puts its value in front of the rest, and
+a None adds nothing.
+
+[map_again]: map keeps everything, so its function never returns None.
+[filter_again]: when should an element become None?
+
+[list_queries]
+List.exists asks whether any element passes, and List.for_all whether they all
+do. List.filter_map drops every None and unwraps every Some.
+
+[first_longer] and [passed_and_failed]: the table at the top has a function for
+each. All that is left to write is the test.
+
+[combine]: start with one element x. List.map can make all of its pairs. Then do
+that for every x, and join the lists.
+
+[is_subset]: say it in words first: for all x in small, x is a member of large.
+
+[fold]
+List.fold_left f start list keeps a running result that begins as [start].
+Multiplying by 0 always gives 0. In [longest], [best] is the longest length so
+far, but the function ignores it.
+
+For each of the others, first decide what the result is for an empty list. That
+is your starting value. Then write a function that takes the result so far and
+one element, in this order.
+
+[largest]: the result so far is an option, and it starts as None.
+
+[average]: start with (0., 0), for the sum and the number of elements. Divide
+after the fold.
+
+[map]: the function for fold_right takes the element first, and then the result
+for everything after it.
+
+[sorting]
+compare a b is negative when a comes first. Swapping the arguments reverses the
+order. You can also compare something computed from a and b.
+
+[leaderboard]: compare two pairs that hold a score and a name. Which of the two
+should be the other way round? You can also compare the scores first, and the
+names only if the result is 0.
+
+[top]: sort, keep the positions below n, and then take out the names.
+
+[median]: with 3 elements the middle is at position 1, and with 4 elements also
+at 1. Sort first, and handle the empty list before you call List.nth.
+
+[fold_accumulators]
+In all of these, the function for the fold matches on the result so far, whose
+first element is the last thing you added.
+
+[running_totals]: the last total is at the front. Add the next number to it.
+
+[encode]: if the pair at the front is for the same element, replace it by one
+with a higher count. If not, start a new pair with the count 1.
+
+[decode]: turn each pair into a list with List.init, and join those lists with
+List.concat_map.
+
+[group_by]: is there a group for this key already? List.mem_assoc key groups
+tells you. If there is, List.map can go through the groups and change only that
+one. If not, add a new group. Mind the order, of the groups and inside each
+group.
+
+[quiz_data]
+Do the TODOs in order, and use the first failing test to see where you are.
+
+[parse]: split the line at the spaces and match on the list. A pattern such as [
+"deposit"; owner; amount ] checks the command and gives you the other words. A
+local function that turns a text into an amount, or into an Error, saves you
+from writing the same thing three times.
+
+[change]: look up the account with List.find_opt first. There are three cases:
+there is no such account, it doesn't have enough, or all is well. In the last
+one, List.map and { account with ... } give you the new list.
+
+[apply]: a withdrawal is a change by a negative amount. A transfer is two
+changes, and the second one needs the accounts that come out of the first one:
+use let*.
+
+[run]: the result so far is itself a result, which starts as Ok accounts. In the
+function for the fold, take the accounts out of it with let*.
+
+[report]: filter, sort, map. The leaderboard in the sorting exercise had the
+same order.
+
+[modules]
+From outside a module, write its name and a dot before the things it defines.
+length belongs to a module of the standard library.
+
+[Temperature]: these are floats, so use +. and *. and write numbers with a dot.
+Put module Format = struct ... end inside the other struct, below
+[to_fahrenheit], so that it can use that function.
+
+[local_open]
+let open Module in ... makes the names of a module available in one expression.
+Module.(...) does the same for the part between the parentheses.
+
+[wall_area]: four rectangles of length by height, minus one rectangle for the
+door.
+
+For the last part, look for the nearest [sides]. Inside Geometry.( ... ) the one
+from the module hides the one from the file. After the closing parenthesis, that
+is over.
+
+[signatures]
+Only what is listed between sig and end can be used from outside. A function is
+listed as val name : type. How would you describe [to_int], given that a counter
+has type t?
+
+[decrement]: max 0 (...) keeps a number from going below 0. It needs a line in
+the signature, too.
+
+[Percent]: there are six things to list, and the first one is the type t. Use t
+wherever a function takes or returns a percentage, and int for ordinary numbers.
+[of_fraction] returns an option. If you get stuck on a type, the compiler tells
+you which type the function really has.
+
+[abstract_types]
+Outside the module nobody knows that an Email.t is really a string, so ask the
+module to convert it.
+
+[of_string]: String.split_on_char '@' text gives a list. How many parts are
+there if there is exactly one '@'? Which parts must not be empty?
+
+[domain]: inside the module an address is a string, so you can split it again.
+String.index text c, which gives the position of a character, also works.
+
+[addresses_at]: List.filter_map can turn texts into addresses and drop the bad
+ones at the same time.
+
+[extending_modules]
+include copies everything from another module into this one. Put it on the first
+line, so that your own definitions come later and win.
+
+[equal]: change both texts to lowercase before you compare them.
+
+[My_list]: you have written functions like these before, in topics 05 and 09.
+After the include you can call fold_left, rev and filteri without their module
+name.
+
+[stack_module]
+A list is already a very good stack: its front is the top. With type 'a t = 'a
+list most of the functions are one line long.
+
+[of_list]: the last element of the list has to be on top.
+
+[balanced]: write a recursive function that takes the position in the text and
+the stack. An opening bracket goes on the stack. A closing bracket must fit the
+one that you pop. If there is nothing to pop, the answer is false. What must be
+true of the stack at the end of the text?
+
+[applying_functors]
+The missing [Int_item] must be a module that has everything ITEM lists: a type t
+and a function to_string. Define it just above the line that uses it.
+
+The tests tell you the names of the other modules: [Book_printer],
+[Pair_printer] and [Ints_printer]. For each of them, first define an item
+module, with type t = book for the books. Then apply Printer to it.
+
+[writing_functors]
+The operator > uses OCaml's built-in ordering and knows nothing about [Item].
+Item.compare a b is above 0 when a is the larger one.
+
+[largest]: the first element is a good start for a fold, and [larger] does the
+rest.
+
+[sort]: List.sort wants a function that compares two elements. You have one.
+
+[Reverse]: it starts with module Reverse (Item : COMPARABLE) = struct. Its type
+is type t = Item.t. In the sorting exercise you reversed an order by swapping
+two arguments.
+
+[sharing_types]
+BOX keeps the type [item] hidden, even from the code that picked it. A signature
+can be made more precise: SIGNATURE with type name = other_type.
+
+[Make_set]: the first line has the same shape as the one of [Make_box], with
+other names. Inside, start with the two types: elt is the type of the items, and
+t is a list of elt.
+
+[add]: walk along the sorted list. If x is smaller than the first element, it
+goes in front. If it is the same, nothing changes. If it is larger, keep the
+first element and add x to the rest.
+
+[union]: add all the elements of one set to the other, one by one.
+
+[references]
+!counter reads a reference and counter := value changes it. A plain = only
+compares.
+
+[swap]: after a := !b, the old content of a is gone. Keep it in a local name
+first. Separate the steps with a semicolon.
+
+[make_counter]: define the reference with let ... in, and return fun () -> ...
+after it. This is a closure that remembers a box instead of a number.
+
+[make_average]: two references, for the sum and for the number of amounts.
+Return the two functions as (add, average).
+
+[mutable_fields]
+Record fields can't be changed unless the type says so, with a keyword in front
+of the field's name.
+
+[withdraw]: check first and change afterwards. When a branch of an if has two
+steps, put it in parentheses: else ( ...; Ok () ).
+
+[transfer]: match on the result of [withdraw]. Only deposit the money if it is
+Ok.
+
+[give_bonus]: an if without an else is fine here, because deposit returns ().
+
+[loops]
+A for loop includes both of its limits. A while loop goes on as long as its
+condition is true, so think about when the halving should go on.
+
+[multiples]: a reference to a list starts as ref []. The last number has to go
+in first, because each new one goes to the front.
+
+[is_prime]: count a reference up from 2. Go on while its square is not above n
+and it doesn't divide n. Why did the loop stop? The answer to that tells you
+whether n is prime. Don't forget the numbers below 2.
+
+[triangle]: the outer loop goes through the lines. Line number i has i stars, so
+i is the limit of the inner loop.
+
+[arrays]
+An array is written with bars inside the brackets: [| 1; 2 |]. Its first index
+is 0, so what is its last?
+
+[swap]: keep one of the elements in a local name before you overwrite it.
+
+[reverse]: swap the first with the last, the second with the one before that,
+and so on. How far do you have to go? Try it on paper with 4 and with 5
+elements.
+
+[sort]: one loop inside another. The inner loop remembers the position of the
+smallest element so far in a reference, which begins at the start of the part
+that isn't sorted.
+
+[make_grid]: Array.make evaluates its second argument only once, so every row is
+the same array.
+
+[maps]
+Look up the current amount with String_map.find_opt, which returns an option.
+Option.value can turn a missing amount into 0. Other functions here need the
+same lookup, so give it a name of its own.
+
+[of_delivery]: fold over the list with [restock], starting from
+String_map.empty.
+
+[total]: the function for String_map.fold gets a key, a value and the sum so
+far.
+
+[sell]: work out what would be left. There are three cases: below 0, exactly 0,
+and more.
+
+[by_amount]: fold over the stock, and build an Int_map in which every value is a
+list. Int_map.map changes all the values.
+
+[sets]
+Set.Make is a functor. It needs a module with a type t and a compare function,
+and String is one. A set never holds the same element twice, and
+String_set.cardinal counts its elements.
+
+[common] and [shopping_list]: turn both lists into sets, combine them, and turn
+the result into a list again. inter keeps what is in both sets, and diff a b
+keeps what is in a but not in b.
+
+[first_repeated]: a recursive function that carries along the set of words that
+it has seen.
+
+[hash_tables]
+Hashtbl.find raises Not_found for a missing key, and Hashtbl.find_opt returns an
+option. Hashtbl.add keeps the old value underneath the new one, while
+Hashtbl.replace gets rid of it.
+
+[most_frequent]: fold over the table and carry the best pair of a letter and a
+count along, as an option. When is the new letter better? When its count is
+higher, or when the counts are the same and it comes earlier in the alphabet.
+fst gives the first half of a pair.
+
+[anagrams]: the values in the table are lists of words. Look up the list for a
+key, or take [] if there is none, and replace it with a longer one. Afterwards,
+collect the lists with a fold, drop the short ones and sort.
+
+[sequences]
+A sequence computes its elements only when they are needed, so it can be
+infinite. Seq has filter and take. List.of_seq turns a finite sequence into a
+list, so take what you need first.
+
+[fibonacci]: which two numbers do you need, to get the next one? Use a pair of
+them as the state, starting with (0, 1).
+
+[digits]: n mod 10 is the last digit, and n / 10 is what is left. What is left
+after the last digit?
+
+[squares_below]: Seq.filter would go on forever, looking for more. Which
+function stops at the first element that fails?
+
+[word_count]
+Start with [count] and [of_text]. Split the text with String.split_on_char,
+clean up the words, drop the empty ones, and fold over the rest, starting from
+String_map.empty.
+
+To remove the marks, write a helper inside the module that looks at the first
+and at the last character. If one of them is a mark, cut it off with String.sub
+and call the helper again. The signature hides the helper from everybody else.
+
+[top]: String_map.bindings lists the pairs in alphabetical order, and
+List.stable_sort keeps that order for equal counts. List.filteri can keep the
+first n.
+
+[merge]: String_map.union f a b calls f key x y for each key that is in both
+maps, and f returns the new value as an option. You can also fold over one map
+and add everything to the other one.
+
+[memoization]
+[memoize]: make the table first and return fun x -> ... after it. The inner
+function looks up x with Hashtbl.find_opt. If there is no answer yet, it calls
+f, stores the answer and returns it.
+
+[paths]: write it without a table first, and test it with small grids. Then add
+the table around the slow part: look up the pair, and store the sum before you
+return it.
+
+[quiz_final]
+TODO 1: look back at [sharing_types]. The signature needs a "with type".
+
+TODO 2: apply Map.Make and Set.Make to Node inside the functor. If the modules
+are called Node_map and Node_set, a plan is a Node_set.t Node_map.t.
+
+TODO 3: write a helper that returns the set for a node, or an empty set if there
+is none. In [add], first make sure that each of the needs is a key of the map,
+without losing what it needs itself. Then add the new needs to the set of the
+node.
+
+TODO 4: write a recursive function that visits a node. It first visits
+everything that the node needs, and then puts the node on the list. Two sets
+keep it out of trouble:
+- the nodes that are finished: if you visit one of those again, there is nothing
+  to do
+- the nodes that you are in the middle of visiting: if you meet one of those
+  again, you have gone around in a circle, and that node is the error
+Visit all the nodes with a fold whose result so far is a result, as in
+[quiz_data]. Get the tests without a circle to pass first.
+
+TODO 5: go through the order. A node starts when the last of its needs is ready,
+and those times are in the table already. A node without needs starts at 0.
+
+TODO 6: split the text into lines, and each line at the colon. What do you get
+for an empty line, for a good line, and for a line without a colon? Match on
+that.
+
+TODO 7: use let* for the plan, the order and the times. Result.map_error f
+result changes only the error, so it can turn a node into a Cycle.

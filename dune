@@ -1,0 +1,11 @@
+; Exercises are broken on purpose: the runner compiles them, dune must not.
+(data_only_dirs exercises solutions)
+
+; Put the runner at the project root, so learners can type ./ocamlings.
+(rule
+ (targets ocamlings)
+ (deps bin/ocamlings.exe)
+ (mode
+  (promote (until-clean)))
+ (action
+  (copy bin/ocamlings.exe ocamlings)))

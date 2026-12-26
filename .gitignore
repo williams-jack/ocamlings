@@ -1,0 +1,15 @@
+# Build output
+_build/
+/ocamlings
+*.cm[iox]
+*.install
+
+# Local opam switch
+_opam/
+
+# Editors and OS
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store
